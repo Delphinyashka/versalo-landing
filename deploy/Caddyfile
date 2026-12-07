@@ -1,0 +1,73 @@
+# Versalo landing page: Caddy config (deploy/provision.sh installs it as
+# /etc/caddy/Caddyfile and appends the site blocks for the server's address).
+# Caddy gets and renews the TLS certificates itself and redirects HTTP to HTTPS.
+#
+#   /         Astro build       /srv/versalo/current/public
+#   /api/*    Laravel (PHP-FPM) /srv/versalo/current/backend/public/index.php
+#
+# `current` is a symlink to the live release (deploy/versalo-activate).
+
+(versalo) {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
+		-X-Powered-By
+	}
+	# The Content-Security-Policy is a <meta> tag Astro writes with exact hashes for
+	# every inline style (astro.config.mjs). Framing is allowed on purpose: the page
+	# has no logged-in state to clickjack, and review tools often preview pages in a frame.
+
+	handle /api/* {
+		root * /srv/versalo/current/backend/public
+		php_fastcgi unix//run/php/versalo.sock
+	}
+
+	handle {
+		root * /srv/versalo/current/public
+		# Fingerprinted or versioned files never change: cache for a year.
+		@immutable path /_astro/* /js/*
+		header @immutable Cache-Control "public, max-age=31536000, immutable"
+		@assets path *.png *.svg /robots.txt /sitemap.xml
+		header @assets Cache-Control "public, max-age=86400"
+		# HTML: always revalidate, so a deploy shows up on the next visit.
+		header ?Cache-Control "no-cache"
+		file_server
+	}
+
+	handle_errors 404 {
+		root * /srv/versalo/current/public
+		rewrite * /404.html
+		file_server
+	}
+
+	log {
+		output file /var/log/caddy/versalo-access.log {
+			roll_size 10MiB
+			roll_keep 10
+		}
+		format filter {
+			# Keep networks, not people: drop the last part of every client address.
+			request>remote_ip ip_mask 24 48
+			request>client_ip ip_mask 24 48
+			request>headers>Cookie delete
+			wrap json
+		}
+	}
+}
+
+# Site blocks (added by deploy/provision.sh), for example:
+#
+# 185.233.45.87 {
+# 	tls {
+# 		issuer acme {
+# 			profile shortlived
+# 		}
+# 	}
+# 	import versalo
+# }

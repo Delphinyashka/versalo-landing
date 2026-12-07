@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Makes an uploaded release live (installed to /usr/local/bin/versalo-activate).
+#
+#   versalo-activate <release-id>     switch to that release (also how you roll back)
+#   versalo-activate --list           releases, newest first, and which one is live
+#
+# A release is releases/<id>/public (Astro build) + releases/<id>/backend (Laravel,
+# vendor included). The switch is one atomic rename of the `current` symlink, so
+# visitors never see a half-uploaded site. Run as the deploy user.
+set -euo pipefail
+
+base=/srv/versalo
+releases="$base/releases"
+shared="$base/shared"
+
+if [ "${1:-}" = "--list" ]; then
+  live="$(basename "$(readlink -f "$base/current" 2>/dev/null || echo none)")"
+  ls -1t "$releases" | while read -r dir; do
+    if [ "$dir" = "$live" ]; then echo "$dir  <- live"; else echo "$dir"; fi
+  done
+  exit 0
+fi
+
+id="${1:?usage: versalo-activate <release-id> | --list}"
+if [[ ! "$id" =~ ^[A-Za-z0-9._-]+$ ]]; then
+  echo "invalid release id: $id" >&2
+  exit 1
+fi
+release="$releases/$id"
+if [ ! -f "$release/public/index.html" ] || [ ! -f "$release/backend/artisan" ]; then
+  echo "incomplete release: $release" >&2
+  exit 1
+fi
+
+# Shared state outlives releases: the production .env and Laravel's storage/.
+rm -rf "$release/backend/storage"
+ln -sfn "$shared/storage" "$release/backend/storage"
+ln -sfn "$shared/.env" "$release/backend/.env"
+
+# Migrations run as the API's own user, which owns the database.
+sudo -u versalo /usr/local/bin/versalo-artisan "$id" migrate
+
+# Cache config, routes and events inside the release. The cached config holds the
+# app key, so only the API's group may read it.
+artisan="php $release/backend/artisan"
+$artisan config:cache --no-interaction >/dev/null
+$artisan route:cache --no-interaction >/dev/null
+$artisan event:cache --no-interaction >/dev/null
+chgrp versalo "$release/backend/bootstrap/cache/config.php"
+chmod 640 "$release/backend/bootstrap/cache/config.php"
+
+ln -sfn "$release" "$base/current.next"
+mv -T "$base/current.next" "$base/current"
+
+# OPcache and PHP's realpath cache still point at the old release: reload gracefully.
+sudo /usr/bin/systemctl reload php8.3-fpm
+
+# Keep the five newest releases for quick rollbacks; never delete the live one.
+live="$(readlink -f "$base/current")"
+ls -1dt "$releases"/*/ | tail -n +6 | while read -r old; do
+  [ "$(readlink -f "$old")" = "$live" ] || rm -rf -- "$old"
+done
+
+echo "live: $id"

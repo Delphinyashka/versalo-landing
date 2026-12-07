@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Runs an allow-listed artisan command for one release as the API user
+# (installed to /usr/local/bin/versalo-artisan; the deploy user may sudo it as versalo).
+#
+#   sudo -u versalo versalo-artisan <release-id> migrate
+set -euo pipefail
+
+id="${1:?release id}"
+command="${2:?command}"
+if [[ ! "$id" =~ ^[A-Za-z0-9._-]+$ ]]; then
+  echo "invalid release id: $id" >&2
+  exit 1
+fi
+
+case "$command" in
+  migrate) exec php "/srv/versalo/releases/$id/backend/artisan" migrate --force --no-interaction ;;
+  *) echo "not allowed: $command" >&2; exit 1 ;;
+esac

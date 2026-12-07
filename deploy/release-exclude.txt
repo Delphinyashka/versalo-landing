@@ -1,0 +1,15 @@
+# Files in backend/ that never go to the server (rsync --exclude-from).
+/vendor/
+/node_modules/
+/storage/
+/tests/
+/.env
+/.env.backup
+/.phpunit.cache/
+/.phpunit.result.cache
+/phpunit.xml
+/bootstrap/cache/*.php
+/database/*.sqlite
+/.editorconfig
+/.gitattributes
+/.gitignore
