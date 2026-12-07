@@ -1,0 +1,102 @@
+---
+const questions = [
+  {
+    q: 'Which languages are included?',
+    a: 'All 30 on every plan, including Spanish, French, German, Italian, Portuguese, Dutch, Polish, Swedish, Ukrainian, Japanese, Korean, Chinese, Arabic and Hebrew. Right-to-left languages get a mirrored layout automatically.',
+  },
+  {
+    q: 'Will it work with my theme?',
+    a: 'Yes. Versalo works with any Online Store 2.0 theme and adds a language switcher you can place in your header or footer, without touching code.',
+  },
+  {
+    q: 'Can I change a translation?',
+    a: 'Yes. Edit any line in the visual editor, or add terms to your glossary so brand and product names are never translated.',
+  },
+  {
+    q: 'What happens after the free trial?',
+    a: 'Starter costs $19/month after 14 days, billed through your Shopify account. Cancel anytime from your Shopify admin and you won’t be charged again.',
+  },
+];
+---
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="container faq-grid">
+    <h2 id="faq-title">Questions store owners ask</h2>
+    <div class="faq-list">
+      {
+        questions.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    padding-block: var(--section);
+  }
+
+  .faq-grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 56rem) {
+    .faq-grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-5);
+    }
+
+    h2 {
+      max-width: 16ch;
+    }
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq-item:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-block: 1.125rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '';
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform 160ms ease;
+  }
+
+  details[open] summary::after {
+    transform: translateY(25%) rotate(225deg);
+  }
+
+  .faq-item p {
+    max-width: 40rem;
+    padding-bottom: 1.25rem;
+    color: var(--ink-soft);
+  }
+</style>

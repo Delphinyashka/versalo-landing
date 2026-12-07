@@ -1,0 +1,130 @@
+---
+/** The headline's promise, day by day. A real sequence, so it is an ordered list. */
+const days = [
+  { day: 'Monday', text: 'Install Versalo from the Shopify App Store. It takes two minutes.' },
+  { day: 'Tuesday', text: 'Choose your languages and translate the whole store in one click.' },
+  { day: 'Wednesday', text: 'Check your best sellers in the visual editor and add brand terms to the glossary.' },
+  { day: 'Thursday', text: 'Publish. Each language goes live on its own URL, with a switcher in your header.' },
+  { day: 'Friday', text: 'Take orders in 30 languages.' },
+];
+---
+
+<section class="week" aria-labelledby="week-title">
+  <div class="container">
+    <h2 id="week-title">Your first week with Versalo</h2>
+    <ol class="days" role="list">
+      {
+        days.map((item, index) => (
+          <li class:list={['day', { 'is-goal': index === days.length - 1 }]}>
+            <span class="day-name">{item.day}</span>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .week {
+    padding-block: var(--section);
+  }
+
+  .days {
+    display: grid;
+    margin-top: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .day {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding: 0 0 var(--space-4) 2rem;
+  }
+
+  /* The thread that runs through the week. */
+  .day::before {
+    content: '';
+    position: absolute;
+    top: 0.45rem;
+    left: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--blue);
+    border-radius: 50%;
+    background: var(--paper);
+  }
+
+  .day::after {
+    content: '';
+    position: absolute;
+    top: 1.45rem;
+    bottom: 0.2rem;
+    left: calc(0.375rem - 1px);
+    width: 2px;
+    background: var(--line);
+  }
+
+  .day:last-child {
+    padding-bottom: 0;
+  }
+
+  .day:last-child::after {
+    display: none;
+  }
+
+  .day-name {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .day p {
+    max-width: 30rem;
+    color: var(--ink-soft);
+  }
+
+  .is-goal::before {
+    background: var(--blue);
+  }
+
+  .is-goal .day-name {
+    color: var(--blue);
+  }
+
+  .is-goal p {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  @media (min-width: 60rem) {
+    .days {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .day {
+      padding: 2rem 0 0;
+    }
+
+    .day::before {
+      top: 0;
+    }
+
+    .day::after {
+      top: calc(0.375rem - 1px);
+      right: calc(-1 * var(--space-3));
+      bottom: auto;
+      left: 1.25rem;
+      width: auto;
+      height: 2px;
+    }
+
+    .day:last-child::after {
+      display: none;
+    }
+  }
+</style>

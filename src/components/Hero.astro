@@ -1,0 +1,74 @@
+---
+import StoreDemo from './StoreDemo.astro';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title">Sell in 30 languages by Friday</h1>
+      <p class="hero-lead">
+        Versalo translates your whole Shopify store in one click: products, collections, checkout and order emails.
+        Review anything you like, then go live.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#signup">Start free trial</a>
+        <a class="button button-quiet" href="#pricing">See pricing</a>
+      </div>
+      <p class="hero-note">14 days free, then $19/month on your Shopify bill. Cancel anytime.</p>
+    </div>
+    <StoreDemo />
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) var(--section);
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  @media (min-width: 60rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-6);
+    }
+  }
+
+  h1 {
+    max-width: 11ch;
+    font-size: var(--text-h1);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+
+  .hero-lead {
+    max-width: 34rem;
+    margin-top: var(--space-3);
+    color: var(--ink-soft);
+    font-size: 1.125rem;
+  }
+
+  @media (min-width: 48rem) {
+    .hero-lead {
+      font-size: var(--text-lead);
+    }
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: var(--space-4);
+  }
+
+  .hero-note {
+    margin-top: var(--space-2);
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+</style>

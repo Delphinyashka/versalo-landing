@@ -1,0 +1,228 @@
+---
+/**
+ * Trial signup. Behaviour lives in public/js/site.js:
+ * - an empty name or an invalid email shows an error under that field;
+ * - a valid form is posted to /api/lead and, once the server confirms it, shows
+ *   the success message (no reload) and pushes generate_lead to the dataLayer.
+ * Without JavaScript the browser's own checks apply and the server answers the
+ * plain form post with a redirect to #signup-done or #signup-failed.
+ */
+---
+
+<div class="signup" id="signup">
+  <h3 class="signup-title" id="signup-title">Start your free trial</h3>
+  <p class="signup-intro">Starter plan. Free for 14 days, then $19/month.</p>
+
+  <form class="form" id="signup-form" action="/api/lead" method="post" aria-labelledby="signup-title">
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="name-error" />
+      <p class="field-error" id="name-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        maxlength="254"
+        spellcheck="false"
+        autocapitalize="none"
+        aria-describedby="email-error"
+      />
+      <p class="field-error" id="email-error" hidden></p>
+    </div>
+
+    <input type="hidden" name="plan" value="starter" />
+    <div class="hp" aria-hidden="true">
+      <label for="hp">Leave this field empty</label>
+      <input id="hp" name="hp" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <button class="button button-primary submit" type="submit">Start free trial</button>
+    <p class="form-error" id="form-error" role="alert" hidden></p>
+
+    <div class="success" id="signup-success" tabindex="-1" hidden>
+      <p class="success-title">Your free trial has started</p>
+      <p>Thanks, <span id="success-name"></span>. We’ll send your setup steps to <span id="success-email"></span>.</p>
+    </div>
+
+    <!-- Shown only after a form post without JavaScript (the server redirects here). -->
+    <div class="success notice" id="signup-done">
+      <p class="success-title">Your free trial has started</p>
+      <p>We’ll email your setup steps shortly.</p>
+    </div>
+    <p class="form-error notice" id="signup-failed">Check your name and email address, then try again.</p>
+
+    <p class="fineprint">
+      Versalo is a fictional product and this page is a demo. Your name and email are used only to test this form, are
+      never shared, and are deleted within 30 days.
+    </p>
+  </form>
+</div>
+
+<style>
+  .signup {
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--paper);
+    scroll-margin-top: var(--space-4);
+  }
+
+  .signup-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .signup-intro {
+    margin-top: 0.375rem;
+    color: var(--ink-soft);
+  }
+
+  .form {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .field {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  input[type='text'],
+  input[type='email'] {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.875rem;
+    border: 1.5px solid #b9c3d6;
+    border-radius: var(--radius-control);
+    background: var(--paper);
+    font-size: 1rem; /* 16px: stops iOS zooming into the field */
+  }
+
+  input:hover {
+    border-color: var(--ink-soft);
+  }
+
+  input:focus-visible {
+    border-color: var(--blue);
+    outline: 3px solid rgb(43 69 216 / 28%);
+    outline-offset: 0;
+  }
+
+  input[aria-invalid='true'] {
+    border-color: var(--error);
+  }
+
+  input[aria-invalid='true']:focus-visible {
+    outline-color: rgb(180 35 44 / 25%);
+  }
+
+  .field-error,
+  .form-error {
+    display: flex;
+    gap: 0.4rem;
+    color: var(--error);
+    font-size: 0.9375rem;
+    font-weight: 550;
+    line-height: 1.4;
+  }
+
+  .field-error::before,
+  .form-error::before {
+    content: '!';
+    content: '!' / ''; /* decorative: not read out as part of the message */
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.07em;
+    border-radius: 50%;
+    background: var(--error);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .field-error[hidden],
+  .form-error[hidden] {
+    display: none;
+  }
+
+  .hp {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .submit {
+    width: 100%;
+    min-height: 3.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .success {
+    padding: 1rem 1.125rem;
+    border-left: 4px solid var(--ok);
+    border-radius: 10px;
+    background: #e8f5ee;
+    color: var(--ink);
+  }
+
+  .success:focus {
+    outline: none;
+  }
+
+  .success:focus-visible {
+    outline: 3px solid var(--blue);
+  }
+
+  .success-title {
+    margin-bottom: 0.25rem;
+    color: var(--ok);
+    font-weight: 700;
+  }
+
+  .success[hidden] {
+    display: none;
+  }
+
+  #success-name,
+  #success-email {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .notice {
+    display: none;
+  }
+
+  .notice:target {
+    display: flex;
+  }
+
+  .success.notice:target {
+    display: block;
+  }
+
+  .fineprint {
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+</style>

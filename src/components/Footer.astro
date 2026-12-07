@@ -1,0 +1,48 @@
+---
+import Logo from './Logo.astro';
+
+const repo = 'https://github.com/Delphinyashka/versalo-landing';
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><Logo size={22} /> <span>Versalo</span></p>
+    <p class="footer-note">
+      © {year} Versalo. Versalo is a fictional product; this page is a demo.
+      <a href={repo}>Source code on GitHub</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+  }
+
+  .footer-note {
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+
+  .footer-note a {
+    margin-left: 0.25rem;
+  }
+</style>

@@ -1,0 +1,31 @@
+{
+  "name": "versalo-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One-page landing page for Versalo, a (fictional) Shopify translation app.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "astro build && playwright test",
+    "test:live": "playwright test",
+    "og": "node scripts/og-image.mjs",
+    "font": "python3 scripts/build-font.py node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2 src/assets/fonts/versalo-display.woff2"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/archivo": "5.3.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "typescript": "6.0.3"
+  }
+}

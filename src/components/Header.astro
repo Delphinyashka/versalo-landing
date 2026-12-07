@@ -1,0 +1,74 @@
+---
+import Logo from './Logo.astro';
+---
+
+<header class="header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Versalo, home">
+      <Logo />
+      <span class="brand-name">Versalo</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-link" href="#pricing">Pricing</a>
+      <a class="nav-link" href="#faq">Questions</a>
+      <a class="button button-primary nav-cta" href="#signup">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    padding-block: var(--space-2);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.3125rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .nav-link {
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: var(--blue);
+  }
+
+  .nav-cta {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+  }
+
+  /* Phones: keep only the main action, so the bar never overflows. */
+  @media (max-width: 40rem) {
+    .nav-link {
+      display: none;
+    }
+  }
+</style>

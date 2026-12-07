@@ -1,0 +1,25 @@
+# dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# test output
+test-results/
+playwright-report/
+blob-report/
+.lighthouseci/
+.test-db/
+
+# local tooling and private notes (never published)
+.claude/
+.specify/
+private/
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,125 @@
+---
+import SignupForm from './SignupForm.astro';
+
+const features = [
+  'One Shopify store',
+  'All 30 languages',
+  '50,000 translated words a month',
+  'SEO-ready language URLs and hreflang tags',
+  'Visual editor and glossary',
+  'New products translated automatically',
+];
+---
+
+<section class="pricing" id="pricing" aria-labelledby="pricing-title">
+  <div class="container">
+    <h2 id="pricing-title">Pricing</h2>
+    <p class="pricing-intro">Try everything free for 14 days. After that it is one simple plan, billed through Shopify.</p>
+
+    <div class="pricing-grid">
+      <article class="plan" aria-labelledby="plan-name">
+        <h3 class="plan-name" id="plan-name">Starter</h3>
+        <p class="plan-price"><span class="plan-amount">$19</span><span class="plan-period">/month</span></p>
+        <p class="plan-fit">For one store selling in up to 30 languages.</p>
+        <ul class="plan-features" role="list">
+          {features.map((feature) => <li>{feature}</li>)}
+        </ul>
+      </article>
+
+      <SignupForm />
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing {
+    padding-block: var(--section);
+    background: var(--mist);
+  }
+
+  .pricing-intro {
+    max-width: 34rem;
+    margin-top: var(--space-2);
+    color: var(--ink-soft);
+  }
+
+  .pricing-grid {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    align-items: start;
+  }
+
+  @media (min-width: 56rem) {
+    .pricing-grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-4);
+    }
+  }
+
+  .plan {
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    border-radius: var(--radius-card);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .plan-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    margin-top: var(--space-2);
+    font-family: var(--font-display);
+    font-variant-numeric: lining-nums;
+  }
+
+  .plan-amount {
+    font-size: 3.75rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .plan-period {
+    margin-left: 0.25rem;
+    color: #c9d0e3;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .plan-fit {
+    margin-top: var(--space-2);
+    color: #c9d0e3;
+  }
+
+  .plan-features {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: var(--space-4);
+    padding: var(--space-4) 0 0;
+    border-top: 1px solid rgb(255 255 255 / 16%);
+    list-style: none;
+  }
+
+  .plan-features li {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .plan-features li::before {
+    content: '';
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.2em;
+    border-radius: 50%;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5.5 10.3 2.9 2.9 6-6.4' fill='none' stroke='%2317203a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center / contain no-repeat,
+      #ffd27a;
+  }
+</style>

@@ -1,0 +1,184 @@
+---
+/**
+ * Three benefit blocks. Each opens with a small specimen of the real thing it
+ * promises (what gets translated, a search result, a glossary rule) instead of
+ * an icon, then the claim in one sentence.
+ */
+---
+
+<section class="benefits" aria-labelledby="benefits-title">
+  <div class="container">
+    <h2 id="benefits-title">Built for stores that ship abroad</h2>
+    <ul class="benefit-list" role="list">
+      <li class="benefit">
+        <div class="specimen" aria-hidden="true">
+          <ul class="checklist" role="list">
+            <li>Products</li>
+            <li>Collections</li>
+            <li>Checkout</li>
+            <li>Order emails</li>
+          </ul>
+        </div>
+        <h3>Your whole store, not only product pages</h3>
+        <p>
+          One click translates products, collections, pages, checkout and order emails, so no shopper hits an
+          English-only step halfway through buying.
+        </p>
+      </li>
+      <li class="benefit">
+        <div class="specimen" aria-hidden="true" lang="es">
+          <p class="serp-url">alma-ceramics.com › es › products</p>
+          <p class="serp-title">Taza de gres, Niebla | Alma Ceramics</p>
+          <p class="serp-text">Hecha a mano en Lisboa. Envío gratis a partir de 50 $.</p>
+        </div>
+        <h3>Found on Google in every market</h3>
+        <p>
+          Each language gets its own URL with translated titles, meta descriptions and hreflang tags, so people
+          searching in Spanish find your Spanish store.
+        </p>
+      </li>
+      <li class="benefit">
+        <div class="specimen glossary" aria-hidden="true">
+          <p class="glossary-row"><span class="term">Alma Ceramics</span><span class="rule">Never translate</span></p>
+          <p class="glossary-row"><span class="term">Fog</span><span class="rule" lang="fr">Brume</span></p>
+          <p class="glossary-row"><span class="term">Stoneware</span><span class="rule" lang="de">Steinzeug</span></p>
+        </div>
+        <h3>Your brand voice, kept</h3>
+        <p>
+          Lock brand and product names in a glossary, fix any line in the visual editor, and new products are
+          translated the moment you publish them.
+        </p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .benefits {
+    padding-block: var(--section);
+    background: var(--mist);
+  }
+
+  h2 {
+    max-width: 20ch;
+  }
+
+  .benefit-list {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 56rem) {
+    .benefit-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--space-4);
+      row-gap: 0;
+    }
+
+    /* Subgrid: a heading that wraps to two lines no longer pushes its column out of step. */
+    .benefit {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0.75rem;
+    }
+  }
+
+  .benefit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .benefit > p {
+    color: var(--ink-soft);
+  }
+
+  .specimen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 9rem;
+    margin-bottom: var(--space-1);
+    padding: 1.125rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--paper);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .checklist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem 1rem;
+    padding: 0;
+    list-style: none;
+    font-weight: 550;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .checklist li::before {
+    content: '';
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m5 9.3 2.6 2.6L13 6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center / contain no-repeat,
+      var(--blue);
+  }
+
+  .serp-url {
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+  }
+
+  .serp-title {
+    margin-top: 0.25rem;
+    color: #1a3dbf;
+    font-size: 1.0625rem;
+    font-weight: 550;
+  }
+
+  .serp-text {
+    margin-top: 0.25rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+
+  .glossary {
+    gap: 0.5rem;
+  }
+
+  .glossary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .glossary-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .term {
+    font-weight: 600;
+  }
+
+  .rule {
+    color: var(--ink-soft);
+    text-align: end;
+  }
+</style>
