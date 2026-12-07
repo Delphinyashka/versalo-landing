@@ -25,7 +25,7 @@ docker run --rm -u "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp/composer -v "$STAGE
   composer:2 install --no-dev --prefer-dist --optimize-autoloader --classmap-authoritative --no-interaction --no-progress
 
 echo "== Uploading to $TARGET"
-rsync -az --chmod=D755,F644 --link-dest=/srv/versalo/current/ -e "$SSH" "$STAGE/" "$TARGET:/srv/versalo/releases/$ID/"
+rsync -az --link-dest=/srv/versalo/current/ -e "$SSH" "$STAGE/" "$TARGET:/srv/versalo/releases/$ID/"
 
 echo "== Activating"
 $SSH "$TARGET" versalo-activate "$ID"

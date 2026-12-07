@@ -32,6 +32,9 @@ if [ ! -f "$release/public/index.html" ] || [ ! -f "$release/backend/artisan" ];
   exit 1
 fi
 
+# Same permissions whatever machine uploaded the release: readable, not writable, by others.
+chmod -R u=rwX,go=rX "$release"
+
 # Shared state outlives releases: the production .env and Laravel's storage/.
 rm -rf "$release/backend/storage"
 ln -sfn "$shared/storage" "$release/backend/storage"

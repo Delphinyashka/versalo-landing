@@ -126,7 +126,10 @@ step "Caddy"
 } > /etc/caddy/Caddyfile
 install -d -o caddy -g caddy -m 750 /var/log/caddy
 caddy fmt --overwrite /etc/caddy/Caddyfile
-caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+# Validate as the service user: validating opens the log files, and files created
+# by root here would be unwritable for Caddy afterwards.
+runuser -u caddy -- caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+chown -R caddy:caddy /var/log/caddy
 systemctl enable caddy >/dev/null
 systemctl reload-or-restart caddy
 

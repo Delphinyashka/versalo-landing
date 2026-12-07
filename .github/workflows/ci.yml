@@ -114,7 +114,7 @@ jobs:
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
           id="$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
           mkdir release && tar -xzf release.tgz -C release
-          rsync -az --chmod=D755,F644 --link-dest=/srv/versalo/current/ -e "ssh -i ~/.ssh/deploy" \
+          rsync -az --link-dest=/srv/versalo/current/ -e "ssh -i ~/.ssh/deploy" \
             release/ "deploy@${DEPLOY_HOST}:/srv/versalo/releases/${id}/"
           ssh -i ~/.ssh/deploy "deploy@${DEPLOY_HOST}" versalo-activate "${id}"
 
