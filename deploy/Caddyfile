@@ -7,6 +7,18 @@
 #
 # `current` is a symlink to the live release (deploy/versalo-activate).
 
+{
+	servers {
+		# Slow clients can't hold connections open: the pages are a few KB.
+		timeouts {
+			read_header 10s
+			read_body 10s
+			write 30s
+			idle 2m
+		}
+	}
+}
+
 (versalo) {
 	encode zstd gzip
 

@@ -151,6 +151,35 @@ final class StoreLeadTest extends TestCase
     }
 
     #[Test]
+    public function other_methods_get_a_405_even_with_a_form_content_type(): void
+    {
+        // Caddy's FastCGI client sends a body-less PUT/PATCH/DELETE as form-encoded;
+        // that must not be mistaken for the no-JavaScript form post (a 303 redirect).
+        foreach (['PUT', 'PATCH', 'DELETE'] as $method) {
+            $this->call($method, '/api/lead', server: ['CONTENT_TYPE' => 'application/x-www-form-urlencoded'])
+                ->assertMethodNotAllowed();
+        }
+    }
+
+    #[Test]
+    public function ipv6_visitors_are_limited_per_64_network_not_per_address(): void
+    {
+        config(['versalo.lead_rate_limit' => 2]);
+        $sameNetwork = ['2001:db8:1:2::1', '2001:db8:1:2::abcd', '2001:db8:1:2:ffff::9'];
+
+        foreach (array_slice($sameNetwork, 0, 2) as $i => $ip) {
+            $this->withServerVariables(['REMOTE_ADDR' => $ip])
+                ->postJson('/api/lead', ['email' => "v6-{$i}@example.com"] + self::VALID)->assertCreated();
+        }
+        // A third address in the same /64 is the same visitor: limited.
+        $this->withServerVariables(['REMOTE_ADDR' => $sameNetwork[2]])
+            ->postJson('/api/lead', ['email' => 'v6-2@example.com'] + self::VALID)->assertTooManyRequests();
+        // Another /64 is someone else.
+        $this->withServerVariables(['REMOTE_ADDR' => '2001:db8:1:3::1'])
+            ->postJson('/api/lead', ['email' => 'v6-3@example.com'] + self::VALID)->assertCreated();
+    }
+
+    #[Test]
     public function unknown_body_types_broken_json_and_huge_bodies_are_refused(): void
     {
         $this->call('POST', '/api/lead', server: ['CONTENT_TYPE' => 'text/plain'], content: 'name=Ana')

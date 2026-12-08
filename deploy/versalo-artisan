@@ -7,7 +7,7 @@ set -euo pipefail
 
 id="${1:?release id}"
 command="${2:?command}"
-if [[ ! "$id" =~ ^[A-Za-z0-9._-]+$ ]]; then
+if [[ ! "$id" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
   echo "invalid release id: $id" >&2
   exit 1
 fi

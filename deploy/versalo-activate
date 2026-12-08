@@ -22,7 +22,7 @@ if [ "${1:-}" = "--list" ]; then
 fi
 
 id="${1:?usage: versalo-activate <release-id> | --list}"
-if [[ ! "$id" =~ ^[A-Za-z0-9._-]+$ ]]; then
+if [[ ! "$id" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
   echo "invalid release id: $id" >&2
   exit 1
 fi

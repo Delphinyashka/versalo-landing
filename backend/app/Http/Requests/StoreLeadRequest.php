@@ -20,12 +20,17 @@ final class StoreLeadRequest extends FormRequest
 
     public const PLANS = ['starter'];
 
-    /** A form post made without JavaScript: answered with redirects, not JSON. */
+    /**
+     * A form post made without JavaScript: answered with redirects, not JSON.
+     * The method matters too: Caddy's FastCGI client gives a body-less PUT, PATCH,
+     * DELETE or TRACE a default form Content-Type, and those must get a plain 405.
+     */
     public static function isPlainFormPost(Request $request): bool
     {
         $type = strtolower(trim(explode(';', (string) $request->header('Content-Type'))[0]));
 
-        return in_array($type, ['application/x-www-form-urlencoded', 'multipart/form-data'], true);
+        return $request->isMethod('POST')
+            && in_array($type, ['application/x-www-form-urlencoded', 'multipart/form-data'], true);
     }
 
     public function authorize(): bool
