@@ -97,7 +97,7 @@ GitHub configuration: secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` (the pinned
 
 ## How it was built and checked
 
-Built with an AI coding assistant (Claude Code). Every requirement has a test that was watched failing before it passed, and the AI's output was checked by those tests, by screenshots at 390 px and desktop, and by Lighthouse. Things the tests caught and that were fixed:
+Built with an AI coding assistant (Claude Code). Every requirement has a test, and the AI's output was checked by those tests, by screenshots at 390 px and desktop, by Lighthouse, and by hand in PageSpeed Insights. Things the tests caught and that were fixed:
 - the error icon was read aloud by screen readers as part of the message ("! Enter your name.");
 - Laravel answered personal data with `Cache-Control: no-cache` instead of `no-store`;
-- the demo card's text slots shifted by a pixel in scripts with taller fonts.
+- two deploy-script bugs that only showed on the first real deployment: a root-owned log file that blocked Caddy's reload, and a release folder uploaded as 0700.
