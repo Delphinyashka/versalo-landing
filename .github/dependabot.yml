@@ -1,15 +1,30 @@
-# Keeps the pinned action SHAs and the lockfiles current, so pinning never means stale.
+# Keeps the pinned action SHAs and the lockfiles current, in a few grouped PRs.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # @astrojs/check 0.9 supports TypeScript 5 and 6 only; revisit when it supports 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+
   - package-ecosystem: composer
     directory: /backend
     schedule:
       interval: weekly
+    groups:
+      composer-minor-and-patch:
+        update-types: [minor, patch]
