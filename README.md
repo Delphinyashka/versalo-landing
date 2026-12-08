@@ -58,7 +58,7 @@ npm run build && bash scripts/serve-test.sh 4173   # http://127.0.0.1:4173: the 
 ## Tests
 
 ```sh
-cd backend && php artisan test   # 21 Laravel feature tests: validation, UTC times, SQL injection, duplicates, rate limit, pruning…
+cd backend && php artisan test   # 23 Laravel feature tests: validation, UTC times, SQL injection, duplicates, rate limits (IPv4 and IPv6), methods, pruning…
 npm test                         # builds, then ~80 Playwright tests at 390 px and desktop against the page + real Laravel API
 BASE_URL=https://185.233.45.87 npm run test:live   # the same browser tests against the live site
 npx astro check                  # TypeScript / Astro
